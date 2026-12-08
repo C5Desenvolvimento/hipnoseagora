@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/:pagina(ansiedade|depressao-e-insonia|compulsao|menopausa|medo-e-fobia|trauma|dor-cronica)", "destination": "/index.html" }
+  ]
+}
