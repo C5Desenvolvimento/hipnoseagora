@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sessão de avaliação · Hipnose Agora</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sessão de avaliação · Hipnose Agora">
+<meta property="og:description" content="Um questionário rápido para agendar sua sessão de avaliação.">
+<meta property="og:image" content="https://hipnoseagora.com.br/og.jpg">
+<meta name="theme-color" content="#0B1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1626'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23D2AE6A' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23D2AE6A' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23D2AE6A'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Cormorant";src:url(cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Cormorant";src:url(cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:"Inter";src:url(inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Inter";src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Inter";src:url(inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+  :root{--noite:#0B1626;--linha:rgba(210,174,106,.28);--linha2:rgba(236,232,225,.14);--texto:#EEE9E0;--suave:#B6B0A4;--ouro:#D2AE6A;--ouro2:#B8904C;--ouro-claro:#E7CB8E;
+    --serif:"Cormorant",Georgia,serif;--sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:radial-gradient(700px 500px at 50% 0%,rgba(210,174,106,.12),transparent 60%),linear-gradient(180deg,#0A1322,#0F1E33);background-attachment:fixed;color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:22px 22px 120px}
+  .topo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px}
+  .barra{height:3px;background:var(--linha2);border-radius:3px;margin:18px 0 6px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--ouro);transition:width .3s}
+  .contador{font-size:13px;color:var(--suave);height:20px}
+  .tela{display:none;padding-top:22px;animation:entra .25s ease}
+  .tela.on{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+  h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.08;margin:12px 0 18px}
+  h1 em{font-style:italic;color:var(--ouro-claro)}
+  h2{font-family:var(--serif);font-weight:500;font-size:31px;line-height:1.12;margin-bottom:22px}
+  .ajuda{font-size:14.5px;color:var(--suave);margin:-12px 0 20px}
+  .intro p{color:#DCD6CA;margin-bottom:14px}
+  .destaques{display:grid;gap:10px;margin:22px 0 8px}
+  .destaque{border:1px solid var(--linha2);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:baseline}
+  .destaque b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ouro);min-width:86px;line-height:1.1}
+  .destaque span{font-size:15px;color:#DCD6CA}
+  .op{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--linha2);color:var(--texto);border-radius:14px;padding:16px 18px;font:500 16.5px var(--sans);margin-bottom:12px;cursor:pointer;transition:border-color .15s,background .15s}
+  .op:hover{border-color:var(--linha)}
+  .op.sel{border-color:var(--ouro);background:rgba(210,174,106,.1)}
+  input[type=text],textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--linha2);color:var(--texto);border-radius:14px;padding:16px 18px;font:400 17px var(--sans);outline:none}
+  input[type=text]:focus,textarea:focus{border-color:var(--ouro)}
+  textarea{min-height:130px;resize:vertical}
+  .extra{margin-top:4px;display:none}
+  .extra.on{display:block}
+  .erro{color:#F0A08C;font-size:14px;min-height:20px;margin-top:8px}
+  .rodape{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,22,38,0),#0B1626 35%)}
+  .rodape .in{max-width:516px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;min-height:56px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 55%,var(--ouro2));color:#1B1407;font:600 17px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+  .btn.sec{flex:0 0 auto;padding:0 20px;background:transparent;border:1px solid var(--linha2);color:var(--suave)}
+  .resumo{border:1px solid var(--linha2);border-radius:14px;padding:6px 18px;margin-bottom:10px}
+  .resumo div{padding:12px 0;border-bottom:1px solid var(--linha2);font-size:15px}
+  .resumo div:last-child{border-bottom:0}
+  .resumo small{display:block;color:var(--suave);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  .nota{font-size:13px;color:var(--suave);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#D2AE6A" stroke-width="2.5"/><circle cx="32" cy="32" r="15" fill="none" stroke="#D2AE6A" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="#D2AE6A"/></svg>Hipnose Agora</div>
+  <div class="barra"><i id="barra"></i></div>
+  <div class="contador" id="contador"></div>
+
+  <!-- 0 · Apresentação -->
+  <section class="tela intro" data-tela="0">
+    <span class="tag">Sessão de avaliação</span>
+    <h1>Antes de agendar, <em>como funciona essa sessão.</em></h1>
+    <p>Essa sessão não é um cadastro nem uma prova. Ela já faz parte do tratamento: você entra com uma queixa e sai com uma resposta concreta e um plano de tratamento.</p>
+    <p>Pode ser que nela você já passe por uma primeira hipnose, pode ser que não. Isso depende da avaliação que vamos fazer juntos.</p>
+    <div class="destaques">
+      <div class="destaque"><b>1h a 1h30</b><span>de duração</span></div>
+      <div class="destaque"><b>50%</b><span>do seu processo de resolução do que você busca</span></div>
+      <div class="destaque"><b>R$ 250</b><span>de investimento. Se você fechar o plano de tratamento depois dela, esse valor volta pra você como cashback.</span></div>
+    </div>
+  </section>
+
+  <!-- 1 · Nome -->
+  <section class="tela" data-tela="1">
+    <h2>Como você se chama?</h2>
+    <input type="text" id="nome" placeholder="Seu nome" autocomplete="given-name">
+    <div class="erro" id="erro-1"></div>
+  </section>
+
+  <!-- 2 · Tema -->
+  <section class="tela" data-tela="2">
+    <h2>O que te trouxe até aqui?</h2>
+    <div data-grupo="tema">
+      <button class="op">Ansiedade, estresse ou procrastinação</button>
+      <button class="op">Sono, desânimo ou depressão</button>
+      <button class="op">Compulsão ou vício</button>
+      <button class="op">Medo ou fobia</button>
+      <button class="op">Sintomas da perimenopausa ou menopausa</button>
+      <button class="op">Dor crônica</button>
+      <button class="op">Trauma</button>
+      <button class="op" data-extra="tema-outro">Outro</button>
+    </div>
+    <div class="extra" id="tema-outro"><input type="text" id="tema-outro-txt" placeholder="Conte em poucas palavras"></div>
+    <div class="erro" id="erro-2"></div>
+  </section>
+
+  <!-- 3 · Tempo -->
+  <section class="tela" data-tela="3">
+    <h2>Há quanto tempo isso acontece?</h2>
+    <div data-grupo="tempo">
+      <button class="op">Menos de 6 meses</button>
+      <button class="op">De 6 meses a 2 anos</button>
+      <button class="op">Mais de 2 anos</button>
+    </div>
+    <div class="erro" id="erro-3"></div>
+  </section>
+
+  <!-- 4 · Diagnóstico -->
+  <section class="tela" data-tela="4">
+    <h2>Você tem diagnóstico de alguma condição, como esquizofrenia, TDAH ou outra?</h2>
+    <div data-grupo="diagnostico">
+      <button class="op" data-extra="diag-qual">Sim</button>
+      <button class="op">Não</button>
+      <button class="op">Prefiro falar na sessão</button>
+    </div>
+    <div class="extra" id="diag-qual"><input type="text" id="diag-qual-txt" placeholder="Qual? (opcional)"></div>
+    <div class="erro" id="erro-4"></div>
+  </section>
+
+  <!-- 5 · Formato -->
+  <section class="tela" data-tela="5">
+    <h2>Como você prefere ser atendido(a)?</h2>
+    <div data-grupo="formato">
+      <button class="op">Presencial, em São Carlos</button>
+      <button class="op">Online</button>
+      <button class="op">Tanto faz</button>
+    </div>
+    <div class="erro" id="erro-5"></div>
+  </section>
+
+  <!-- 6 · Períodos -->
+  <section class="tela" data-tela="6">
+    <h2>Quais períodos funcionam melhor pra você?</h2>
+    <p class="ajuda">Pode marcar mais de um.</p>
+    <div data-grupo="periodo" data-multi>
+      <button class="op">Manhã</button>
+      <button class="op">Tarde</button>
+      <button class="op">Noite</button>
+    </div>
+    <div class="erro" id="erro-6"></div>
+  </section>
+
+  <!-- 7 · Algo mais -->
+  <section class="tela" data-tela="7">
+    <h2>Quer contar algo mais antes da sessão?</h2>
+    <p class="ajuda">Opcional.</p>
+    <textarea id="mais" placeholder="Escreva aqui, se quiser"></textarea>
+  </section>
+
+  <!-- 8 · Final -->
+  <section class="tela" data-tela="8">
+    <span class="tag">Quase lá</span>
+    <h2 style="margin-top:12px">Agora é só me enviar suas respostas.</h2>
+    <div class="resumo" id="resumo"></div>
+    <p class="nota">Ao tocar no botão, o WhatsApp abre com suas respostas prontas. É só enviar e eu te respondo com os horários disponíveis.</p>
+  </section>
+</div>
+
+<div class="rodape"><div class="in">
+  <button class="btn sec" id="voltar" type="button">Voltar</button>
+  <button class="btn" id="avancar" type="button">Quero agendar minha avaliação</button>
+  <a class="btn" id="enviar" style="display:none" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1B1407" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    Enviar pelo WhatsApp</a>
+</div></div>
+
+<script>
+const WHATSAPP = "5516981833787";
+const PIXEL_ID = "1493757916012297";
+
+const TOTAL = 8;           // telas 0..8; perguntas = 1..7
+const $ = s => document.querySelector(s);
+const telas = [...document.querySelectorAll(".tela")];
+let atual = 0;
+const r = {};              // respostas
+
+// seleção das opções
+document.querySelectorAll("[data-grupo]").forEach(g => {
+  const nome = g.dataset.grupo, multi = g.hasAttribute("data-multi");
+  g.querySelectorAll(".op").forEach(b => b.addEventListener("click", () => {
+    if (multi) { b.classList.toggle("sel"); }
+    else { g.querySelectorAll(".op").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); }
+    document.querySelectorAll(".extra").forEach(e => { if (g.parentElement.contains(e)) e.classList.toggle("on", !!g.querySelector(".sel[data-extra='" + e.id + "']")); });
+    const sel = [...g.querySelectorAll(".sel")].map(x => x.textContent.trim());
+    r[nome] = multi ? sel : sel[0];
+    // escolha única sem campo extra avança sozinha
+    if (!multi && !b.dataset.extra) setTimeout(avancar, 220);
+  }));
+});
+
+function valida(i) {
+  const e = $("#erro-" + i); if (e) e.textContent = "";
+  const falha = m => { if (e) e.textContent = m; return false; };
+  if (i === 1) { r.nome = $("#nome").value.trim(); if (r.nome.length < 2) return falha("Escreva seu nome pra continuar."); }
+  if (i === 2) { if (!r.tema) return falha("Escolha uma opção."); if (r.tema === "Outro") { const t = $("#tema-outro-txt").value.trim(); if (!t) return falha("Conte em poucas palavras."); r.temaTxt = t; } }
+  if (i === 3 && !r.tempo) return falha("Escolha uma opção.");
+  if (i === 4) { if (!r.diagnostico) return falha("Escolha uma opção."); r.diagTxt = $("#diag-qual-txt").value.trim(); }
+  if (i === 5 && !r.formato) return falha("Escolha uma opção.");
+  if (i === 6 && !(r.periodo && r.periodo.length)) return falha("Marque pelo menos um período.");
+  if (i === 7) r.mais = $("#mais").value.trim();
+  return true;
+}
+
+function mostra(i, empilha = true) {
+  atual = i;
+  telas.forEach(t => t.classList.toggle("on", +t.dataset.tela === i));
+  $("#barra").style.width = (i / TOTAL * 100) + "%";
+  $("#contador").textContent = i >= 1 && i <= 7 ? i + " de 7" : "";
+  $("#voltar").style.display = i === 0 ? "none" : "";
+  $("#avancar").style.display = i === 8 ? "none" : "";
+  $("#enviar").style.display = i === 8 ? "" : "none";
+  $("#avancar").textContent = i === 0 ? "Entendi, quero agendar" : "Próximo";
+  if (i === 8) monta();
+  if (empilha) history.pushState({ t: i }, "");
+  window.scrollTo(0, 0);
+  const campo = telas[i].querySelector("input[type=text]:not(.extra input),textarea"); if (campo && i !== 0) setTimeout(() => campo.focus(), 250);
+}
+function avancar() { if (valida(atual)) mostra(Math.min(atual + 1, 8)); }
+$("#avancar").addEventListener("click", avancar);
+$("#voltar").addEventListener("click", () => history.back());
+window.addEventListener("popstate", e => mostra(e.state ? e.state.t : 0, false));
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") avancar(); });
+
+function monta() {
+  const tema = r.tema === "Outro" ? "Outro: " + r.temaTxt : r.tema;
+  const diag = r.diagnostico === "Sim" && r.diagTxt ? "Sim: " + r.diagTxt : r.diagnostico;
+  const itens = [["Nome", r.nome], ["O que me trouxe", tema], ["Há quanto tempo", r.tempo], ["Diagnóstico", diag], ["Atendimento", r.formato], ["Períodos", r.periodo.join(", ")]];
+  if (r.mais) itens.push(["Algo mais", r.mais]);
+  $("#resumo").innerHTML = itens.map(([k, v]) => "<div><small>" + k + "</small>" + esc(v) + "</div>").join("");
+  const texto = "Olá, Lourival! Respondi o questionário da sessão de avaliação:\n\n" + itens.map(([k, v]) => "*" + k + ":* " + v).join("\n");
+  $("#enviar").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+$("#enviar").addEventListener("click", () => { if (window.fbq) fbq("track", "Lead", { content_name: "avaliacao" }); });
+
+history.replaceState({ t: 0 }, ""); mostra(0, false);
+
+if (PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", PIXEL_ID); fbq("track", "PageView");
+}
+</script>
+</body>
+</html>
