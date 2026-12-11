@@ -125,19 +125,30 @@
     <div class="erro" id="erro-4"></div>
   </section>
 
-  <!-- 5 · Formato -->
+  <!-- 5 · Medicação -->
   <section class="tela" data-tela="5">
+    <h2>Você toma alguma medicação regularmente?</h2>
+    <div data-grupo="medicacao">
+      <button class="op" data-extra="med-qual">Sim</button>
+      <button class="op">Não</button>
+    </div>
+    <div class="extra" id="med-qual"><input type="text" id="med-qual-txt" placeholder="Qual? (opcional)"></div>
+    <div class="erro" id="erro-5"></div>
+  </section>
+
+  <!-- 6 · Formato -->
+  <section class="tela" data-tela="6">
     <h2>Como você prefere ser atendido(a)?</h2>
     <div data-grupo="formato">
       <button class="op">Presencial, em São Carlos</button>
       <button class="op">Online</button>
       <button class="op">Tanto faz</button>
     </div>
-    <div class="erro" id="erro-5"></div>
+    <div class="erro" id="erro-6"></div>
   </section>
 
-  <!-- 6 · Períodos -->
-  <section class="tela" data-tela="6">
+  <!-- 7 · Períodos -->
+  <section class="tela" data-tela="7">
     <h2>Quais períodos funcionam melhor pra você?</h2>
     <p class="ajuda">Pode marcar mais de um.</p>
     <div data-grupo="periodo" data-multi>
@@ -145,18 +156,18 @@
       <button class="op">Tarde</button>
       <button class="op">Noite</button>
     </div>
-    <div class="erro" id="erro-6"></div>
+    <div class="erro" id="erro-7"></div>
   </section>
 
-  <!-- 7 · Algo mais -->
-  <section class="tela" data-tela="7">
+  <!-- 8 · Algo mais -->
+  <section class="tela" data-tela="8">
     <h2>Quer contar algo mais antes da sessão?</h2>
     <p class="ajuda">Opcional.</p>
     <textarea id="mais" placeholder="Escreva aqui, se quiser"></textarea>
   </section>
 
-  <!-- 8 · Final -->
-  <section class="tela" data-tela="8">
+  <!-- 9 · Final -->
+  <section class="tela" data-tela="9">
     <span class="tag">Quase lá</span>
     <h2 style="margin-top:12px">Agora é só me enviar suas respostas.</h2>
     <div class="resumo" id="resumo"></div>
@@ -176,7 +187,7 @@
 const WHATSAPP = "5516981833787";
 const PIXEL_ID = "1493757916012297";
 
-const TOTAL = 8;           // telas 0..8; perguntas = 1..7
+const TOTAL = 9;           // telas 0..9; perguntas = 1..8
 const $ = s => document.querySelector(s);
 const telas = [...document.querySelectorAll(".tela")];
 let atual = 0;
@@ -203,9 +214,10 @@ function valida(i) {
   if (i === 2) { if (!r.tema) return falha("Escolha uma opção."); if (r.tema === "Outro") { const t = $("#tema-outro-txt").value.trim(); if (!t) return falha("Conte em poucas palavras."); r.temaTxt = t; } }
   if (i === 3 && !r.tempo) return falha("Escolha uma opção.");
   if (i === 4) { if (!r.diagnostico) return falha("Escolha uma opção."); r.diagTxt = $("#diag-qual-txt").value.trim(); }
-  if (i === 5 && !r.formato) return falha("Escolha uma opção.");
-  if (i === 6 && !(r.periodo && r.periodo.length)) return falha("Marque pelo menos um período.");
-  if (i === 7) r.mais = $("#mais").value.trim();
+  if (i === 5) { if (!r.medicacao) return falha("Escolha uma opção."); r.medTxt = $("#med-qual-txt").value.trim(); }
+  if (i === 6 && !r.formato) return falha("Escolha uma opção.");
+  if (i === 7 && !(r.periodo && r.periodo.length)) return falha("Marque pelo menos um período.");
+  if (i === 8) r.mais = $("#mais").value.trim();
   return true;
 }
 
@@ -213,17 +225,17 @@ function mostra(i, empilha = true) {
   atual = i;
   telas.forEach(t => t.classList.toggle("on", +t.dataset.tela === i));
   $("#barra").style.width = (i / TOTAL * 100) + "%";
-  $("#contador").textContent = i >= 1 && i <= 7 ? i + " de 7" : "";
+  $("#contador").textContent = i >= 1 && i <= 8 ? i + " de 8" : "";
   $("#voltar").style.display = i === 0 ? "none" : "";
-  $("#avancar").style.display = i === 8 ? "none" : "";
-  $("#enviar").style.display = i === 8 ? "" : "none";
+  $("#avancar").style.display = i === 9 ? "none" : "";
+  $("#enviar").style.display = i === 9 ? "" : "none";
   $("#avancar").textContent = i === 0 ? "Entendi, quero agendar" : "Próximo";
-  if (i === 8) monta();
+  if (i === 9) monta();
   if (empilha) history.pushState({ t: i }, "");
   window.scrollTo(0, 0);
   const campo = telas[i].querySelector("input[type=text]:not(.extra input),textarea"); if (campo && i !== 0) setTimeout(() => campo.focus(), 250);
 }
-function avancar() { if (valida(atual)) mostra(Math.min(atual + 1, 8)); }
+function avancar() { if (valida(atual)) mostra(Math.min(atual + 1, 9)); }
 $("#avancar").addEventListener("click", avancar);
 $("#voltar").addEventListener("click", () => history.back());
 window.addEventListener("popstate", e => mostra(e.state ? e.state.t : 0, false));
@@ -232,7 +244,8 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.ta
 function monta() {
   const tema = r.tema === "Outro" ? "Outro: " + r.temaTxt : r.tema;
   const diag = r.diagnostico === "Sim" && r.diagTxt ? "Sim: " + r.diagTxt : r.diagnostico;
-  const itens = [["Nome", r.nome], ["O que me trouxe", tema], ["Há quanto tempo", r.tempo], ["Diagnóstico", diag], ["Atendimento", r.formato], ["Períodos", r.periodo.join(", ")]];
+  const med = r.medicacao === "Sim" && r.medTxt ? "Sim: " + r.medTxt : r.medicacao;
+  const itens = [["Nome", r.nome], ["O que me trouxe", tema], ["Há quanto tempo", r.tempo], ["Diagnóstico", diag], ["Medicação regular", med], ["Atendimento", r.formato], ["Períodos", r.periodo.join(", ")]];
   if (r.mais) itens.push(["Algo mais", r.mais]);
   $("#resumo").innerHTML = itens.map(([k, v]) => "<div><small>" + k + "</small>" + esc(v) + "</div>").join("");
   const texto = "Olá, Lourival! Respondi o questionário da sessão de avaliação:\n\n" + itens.map(([k, v]) => "*" + k + ":* " + v).join("\n");
